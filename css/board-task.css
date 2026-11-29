@@ -182,6 +182,20 @@
   border-radius: 50%;
 }
 
+.board-assignees-counter {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
 .task-avatar,
 .priority-icon {
   justify-content: center;

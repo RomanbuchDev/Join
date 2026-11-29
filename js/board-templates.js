@@ -80,6 +80,21 @@ function templateTaskCardDetails(taskID) {
 
 
 /**
+ * Returns one assignee avatar for a task card.
+ * @param {string} assigneeColor - The avatar's background color.
+ * @param {string} assigneeShortcut - The assignee's initials.
+ * @returns {string} The avatar HTML.
+ */
+function templateCardAssignee(assigneeColor, assigneeShortcut) {
+  return /*html*/ `
+    <li class="task-avatar d-flex"
+        style="background-color:${escapeHtml(assigneeColor)}">
+      ${escapeHtml(assigneeShortcut)}
+    </li>`;
+}
+
+
+/**
  * Returns the HTML template of the progress bar of a task card.
  * @param {number} doneSubtasks - The number of completed subtasks.
  * @param {number} subtasksLength - The total number of subtasks.
@@ -93,15 +108,28 @@ function templateProgressBar(doneSubtasks, subtasksLength) {
 
 
 /**
- * Returns the HTML template of one assignee avatar on a task card.
- * @param {string} assigneeColor - The background color of the avatar.
- * @param {string} assigneeShortcut - The shortcut of the assignee shown in the avatar.
- * @returns {string} The HTML string of the avatar.
+ * Returns a counter with a tooltip listing all assigned names.
+ * @param {string} taskID - The task's ID.
+ * @param {number} remaining - The number of additional assignees.
+ * @param {string[]} names - All assigned names.
+ * @returns {string} The counter HTML.
  */
-function templateCardAssignee(assigneeColor, assigneeShortcut) {
+function templateCardAssigneeCounter(taskID, remaining, names) {
+  const tooltipID = `card-assignees-tooltip-${taskID}`;
   return /*html*/ `
-    <li class="task-avatar d-flex" style="background-color:${escapeHtml(assigneeColor)}">
-      ${escapeHtml(assigneeShortcut)}
+    <li class="task-avatar d-flex selected-contact-badge--more"
+        onmouseenter="positionSelectedContactsTooltip(this)"
+        onfocusin="positionSelectedContactsTooltip(this)"
+        onclick="event.stopPropagation()">
+      <button type="button" class="board-assignees-counter"
+              aria-label="Show all assigned people"
+              aria-describedby="${escapeHtml(tooltipID)}">
+        +${remaining}
+      </button>
+      <span id="${escapeHtml(tooltipID)}"
+            class="selected-contacts-tooltip" role="tooltip">
+        ${escapeHtml(names.join("\n"))}
+      </span>
     </li>`;
 }
 
