@@ -126,25 +126,6 @@
   cursor: pointer;
 }
 
-.contact-search {
-  position: relative;
-}
-
-.contact-search input {
-  padding-inline-end: 3em;
-  cursor: pointer;
-}
-
-.contact-search .dropdown-arrow {
-  position: absolute;
-  inset-inline-end: 0.75em;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 1.2em;
-  height: auto;
-  pointer-events: none;
-}
-
 .form-control--select:has(.select-placeholder:checked) {
   color: var(--color-gray-104);
 }
@@ -284,6 +265,17 @@
 }
 
 @media (width >= 64em) {
+  .add-task-page #task-form {
+    grid-template-rows: auto auto;
+    align-content: start;
+    row-gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .add-task-page .form-column > .form-field + .form-field {
+    margin-block-start: 0;
+  }
+
   .add-task-page #toast-message {
     bottom: 12rem;
     left: 50%;
@@ -301,11 +293,11 @@
     padding: 0 0 0.3em;
   }
 
-  .form-actions {
-    inset-inline: 18.5rem auto;
-    bottom: 0;
-    width: calc(100% - 22.5rem);
+  .add-task-page .form-actions {
+    position: static;
+    width: 100%;
     max-width: 64rem;
+    padding: 0 1em;
     box-sizing: border-box;
   }
 
@@ -315,12 +307,13 @@
     grid-template-areas: "left . right";
     column-gap: 2rem;
     align-items: start;
+    padding-block-end: 0;
   }
 
   .form-content::before {
     content: "";
     grid-column: 2;
-    grid-row: 1 / 5;
+    grid-row: 1;
     align-self: stretch;
     background-color: var(--color-gray-209);
   }
@@ -335,7 +328,6 @@
   }
 
   .form-column {
-    display: contents;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
