@@ -44,7 +44,9 @@ async function initBoard() {
 async function fetchAllContacts() {
   try {
     const idToken = await window.auth.currentUser.getIdToken();
-    const response = await fetch(`${window.firebaseUrl}/contacts.json?auth=${idToken}`);
+    const response = await fetch(
+      `${window.firebaseUrl}/contacts.json?auth=${idToken}`,
+    );
     throwIfResponseNotOk(response, "Failed to load contacts");
     Object.assign(allContacts, await response.json());
   } catch (error) {
@@ -67,7 +69,9 @@ function renderTasks(currentTaskIDs) {
   for (const column of columns) {
     renderTaskCountForStatus(currentTaskIDs, column.id);
   }
-  const sortedTaskIDs = currentTaskIDs.toSorted((a, b) => allTasks[a].position - allTasks[b].position);
+  const sortedTaskIDs = currentTaskIDs.toSorted(
+    (a, b) => allTasks[a].position - allTasks[b].position,
+  );
   sortedTaskIDs.forEach(renderOneTaskCard);
   renderEmptyColumnMessages();
 }
@@ -96,7 +100,8 @@ function renderTaskCardDetails(taskID) {
   renderDescription(taskID, `description${taskID}`);
   renderProgressBar(taskID);
   const assignees = allTasks[taskID].assignedTo;
-  if (hasTaskAssignees(assignees)) renderTaskAssignees(taskID, assignees, "board");
+  if (hasTaskAssignees(assignees))
+    renderTaskAssignees(taskID, assignees, "board");
 }
 
 // #endregion
@@ -109,7 +114,9 @@ function renderTaskCardDetails(taskID) {
  * @returns {string} The class for "User Story" tasks, otherwise the class for technical tasks.
  */
 function getCategoryColorClass(taskID) {
-  return (allTasks[taskID].category === "User Story") ? "category-color-user-story" : "category-color-technical-task";
+  return allTasks[taskID].category === "User Story"
+    ? "category-color-user-story"
+    : "category-color-technical-task";
 }
 
 
@@ -135,19 +142,22 @@ function renderDescription(taskID, containerID) {
 // #region SUBTASK PROGRESS
 
 /**
- * Renders a progress bar for a task based on its subtasks if they exist.
- * @param {string} taskID - The ID of the task for which to render the progress bar.
- * @returns {void} Nothing; the progress bar is written into the task card, or its container is hidden if there are no subtasks.
+ * Renders subtask progress or hides the container when no subtasks exist.
+ * @param {string} taskID - The task's ID.
+ * @returns {void}
  */
 function renderProgressBar(taskID) {
-  const progressContainerRef = document.getElementById(`progressContainer${taskID}`);
+  const container = document.getElementById(`progressContainer${taskID}`);
   const subtasks = allTasks[taskID].subtasks;
-  if (hasTaskSubtasks(subtasks)) {
-    const doneSubtasks = countDoneSubtasks(subtasks);
-    progressContainerRef.innerHTML = templateProgressBar(doneSubtasks, subtasks.length);
-  } else {
-    progressContainerRef.classList.add("d-none");
+  if (!hasTaskSubtasks(subtasks)) {
+    container.classList.add("d-none");
+    return;
   }
+  container.classList.remove("d-none");
+  container.innerHTML = templateProgressBar(
+    countDoneSubtasks(subtasks),
+    subtasks.length,
+  );
 }
 
 
@@ -171,7 +181,9 @@ function hasTaskSubtasks(subtasks) {
  */
 function countDoneSubtasks(subtasks) {
   let counter = 0;
-  subtasks.forEach((subtask) => { counter += subtask.done ? 1 : 0; });
+  subtasks.forEach((subtask) => {
+    counter += subtask.done ? 1 : 0;
+  });
   return counter;
 }
 
@@ -193,21 +205,41 @@ function hasTaskAssignees(assignees) {
 
 
 /**
- * Renders all assignees of a task in the task card or in the overlay.
- * Assignees without data (neither a contact nor a badge in the task) are skipped.
- * @param {string} taskID - The ID of the task.
- * @param {string[]} assignees - The IDs of the assignees.
- * @param {"board"|"overlay"} view - Where to render: "board" for the task card, "overlay" for the overlay.
- * @returns {void} Nothing; the assignees are written into the DOM.
+ * Renders valid assignees in the requested view.
+ * @param {string} taskID - The task's ID.
+ * @param {string[]} assignees - The assigned IDs.
+ * @param {"board"|"overlay"} view - The target view.
+ * @returns {void}
  */
 function renderTaskAssignees(taskID, assignees, view) {
-  for (let i = 0; i < assignees.length; i++) {
-    const assignee = getAssignee(taskID, assignees[i]);
-    if (!assignee) continue;
-
-    if (view === "board") renderOneCardAssignee(taskID, assignee);
-    if (view === "overlay") renderOneOverlayAssignee(taskID, assignee);
+  const contacts = assignees
+    .map((id) => getAssignee(taskID, id))
+    .filter(Boolean);
+  if (view === "board") {
+    renderCardAssignees(taskID, contacts);
+    return;
   }
+  contacts.forEach((contact) => renderOneOverlayAssignee(taskID, contact));
+}
+
+
+/**
+ * Displays four card avatars and a counter for additional assignees.
+ * @param {string} taskID - The task's ID.
+ * @param {Object[]} contacts - The resolved assignees.
+ * @returns {void}
+ */
+function renderCardAssignees(taskID, contacts) {
+  contacts.slice(0, 4).forEach((contact) => {
+    renderOneCardAssignee(taskID, contact);
+  });
+  if (contacts.length <= 4) return;
+  const names = contacts.map((contact) => contact.name || contact.shortcut);
+  const container = document.getElementById(`assigneesContainer${taskID}`);
+  container.insertAdjacentHTML(
+    "beforeend",
+    templateCardAssigneeCounter(taskID, contacts.length - 4, names),
+  );
 }
 
 
@@ -219,7 +251,9 @@ function renderTaskAssignees(taskID, assignees, view) {
  * @returns {{name?: string, shortcut: string, shortcutColor: string}|undefined} The contact or badge, or undefined if none exists.
  */
 function getAssignee(taskID, assigneeID) {
-  return allContacts[assigneeID] ?? allTasks[taskID].assignedUserBadges?.[assigneeID];
+  return (
+    allContacts[assigneeID] ?? allTasks[taskID].assignedUserBadges?.[assigneeID]
+  );
 }
 
 
@@ -231,7 +265,10 @@ function getAssignee(taskID, assigneeID) {
  */
 function renderOneCardAssignee(taskID, assignee) {
   const assigneesRef = document.getElementById(`assigneesContainer${taskID}`);
-  assigneesRef.innerHTML += templateCardAssignee(assignee.shortcutColor, assignee.shortcut);
+  assigneesRef.innerHTML += templateCardAssignee(
+    assignee.shortcutColor,
+    assignee.shortcut,
+  );
 }
 
 // #endregion
@@ -245,7 +282,9 @@ function renderOneCardAssignee(taskID, assignee) {
  * @returns {void} Nothing; the amount is written into the column header.
  */
 function renderTaskCountForStatus(currentTaskIDs, status) {
-  const amount = currentTaskIDs.filter((taskId) => allTasks[taskId].status === status).length;
+  const amount = currentTaskIDs.filter(
+    (taskId) => allTasks[taskId].status === status,
+  ).length;
   renderTaskCount(status, amount);
 }
 
@@ -266,7 +305,9 @@ function renderTaskCount(status, amount) {
  * @returns {void} Nothing; the content of every column is removed from the DOM.
  */
 function clearAllColumns() {
-  columns.forEach((column) => { column.innerHTML = "" });
+  columns.forEach((column) => {
+    column.innerHTML = "";
+  });
 }
 
 
@@ -279,30 +320,26 @@ function renderEmptyColumnMessages() {
     if (!columns[i].innerText) {
       const emptyColumnID = columns[i].id;
       const emptyColumnName = getColumnName(emptyColumnID);
-      document.getElementById(emptyColumnID).innerHTML
-        = templateEmptyColumnMessage(emptyColumnName);
+      document.getElementById(emptyColumnID).innerHTML =
+        templateEmptyColumnMessage(emptyColumnName);
     }
   }
 }
 
 
 /**
- * Returns the display name of a column.
- * @param {string} columnID - The ID of the column.
- * @returns {string} The column name, or an empty string if the ID is unknown.
+ * Returns the display name of a board column.
+ * @param {string} columnID - The column's ID.
+ * @returns {string} The column name or an empty string.
  */
 function getColumnName(columnID) {
-  let columnName = "";
-  switch (columnID) {
-    case "toDo": columnName = "To do";
-      break;
-    case "inProgress": columnName = "In progress";
-      break;
-    case "awaitFeedback": columnName = "Await feedback";
-      break;
-    case "done": columnName = "Done";
-  }
-  return columnName;
+  const names = {
+    toDo: "To do",
+    inProgress: "In progress",
+    awaitFeedback: "Await feedback",
+    done: "Done",
+  };
+  return names[columnID] ?? "";
 }
 
 // #endregion
