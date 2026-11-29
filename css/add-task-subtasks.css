@@ -69,63 +69,6 @@
   color: var(--color-error);
 }
 
-.contact-dropdown {
-  position: relative;
-}
-
-.contact-list {
-  position: absolute;
-  inset-block-start: 100%;
-  inset-inline: 0;
-  z-index: 2;
-  max-height: 18rem;
-  overflow-y: auto;
-  margin: 0;
-  padding: 0.25rem;
-  list-style: none;
-  background-color: var(--color-white);
-  border-radius: 0 0 0.625rem 0.625rem;
-  box-shadow: 0 4px 12px var(--color-black-10);
-}
-
-.assigned-contact-option {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 0.875rem;
-  border-radius: 0.625rem;
-  cursor: pointer;
-}
-
-.assigned-contact-option:hover {
-  background-color: var(--color-bg-main);
-}
-
-.assigned-contact-option:has(input:checked) {
-  background-color: var(--color-dark);
-  color: var(--color-white);
-}
-
-.selected-contact-badge {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  color: var(--color-white);
-}
-
-.selected-contact-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.selected-contact-badges:empty {
-  display: none;
-}
-
 .subtask-actions {
   flex-shrink: 0;
 }
@@ -148,10 +91,12 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  height: 6rem;
+  overflow: hidden auto;
 }
 
 .subtask-list:empty {
-  display: none;
+  display: block;
 }
 
 .subtask-row {

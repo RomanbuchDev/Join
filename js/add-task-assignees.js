@@ -252,29 +252,6 @@ function checkContactsResponse(response) {
 
 
 /**
- * Renders badges for all selected assignees using their initials and colors.
- * @returns {void}
- */
-function renderSelectedContactBadges() {
-  const badges = document.getElementById("selected-contact-badges");
-  const checkedContacts = document.querySelectorAll(
-    `#contact_list input[type="checkbox"]:checked`,
-  );
-
-  badges.replaceChildren();
-
-  for (const checkbox of checkedContacts) {
-    const badge = document.createElement("span");
-    badge.className = "selected-contact-badge";
-    badge.textContent = checkbox.dataset.shortcut;
-    badge.style.backgroundColor = checkbox.dataset.shortcutColor;
-
-    badges.append(badge);
-  }
-}
-
-
-/**
  * Adds the current user to the contacts array if signed in with a non-anonymous account
  * and a profile name is available.
  * @param {Object[]} contacts - The contacts array to extend.
