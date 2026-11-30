@@ -307,7 +307,6 @@
     grid-template-areas: "left . right";
     column-gap: 2rem;
     align-items: start;
-    padding-block-end: 0;
   }
 
   .form-content::before {

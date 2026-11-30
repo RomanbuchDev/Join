@@ -44,6 +44,7 @@
   padding: 0.5rem 0.875rem;
   border-radius: 0.625rem;
   cursor: pointer;
+  overflow-wrap: break-word;
 }
 
 .assigned-contact-option:hover {
