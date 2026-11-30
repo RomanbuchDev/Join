@@ -32,7 +32,6 @@ a {
   height: clamp(3rem, 8dvh, 4.88rem);
   aspect-ratio: 4 / 4.88;
   object-fit: cover;
-  object-position: center;
 }
 
 /* #endregion */
@@ -226,9 +225,8 @@ form {
 */
 @media (width >= 64rem) {
   .app {
-    width: 100%;
-    min-height: 100dvh;
-    padding: 4.1875rem 7.625rem 2.5rem 4.8125rem;
+    padding: clamp(2rem, 6dvh, 4.1875rem) 7.625rem clamp(1rem, 3dvh, 2.5rem)
+      4.8125rem;
   }
 
   .header-signup {
@@ -243,7 +241,6 @@ form {
   .header-signup img {
     height: 6.5rem;
     width: 5rem;
-    padding: 0;
   }
 
   .main-signup {

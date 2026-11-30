@@ -1,5 +1,4 @@
-/* #region MARK: base
-*/
+/* #region MARK: base */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -268,7 +267,8 @@ form {
 */
 @media (width >= 64rem) {
   .app {
-    padding: 4.1875rem 7.625rem 2.5rem 4.8125rem;
+    padding: clamp(2rem, 6dvh, 4.1875rem) 7.625rem clamp(1rem, 3dvh, 2.5rem)
+      4.8125rem;
   }
 
   .header-login {
