@@ -236,6 +236,7 @@
     justify-content: space-between;
     align-items: center;
     height: 100%;
+    padding-block-end: min(4em, 6dvh);
   }
 
   .main-nav {
@@ -243,7 +244,8 @@
     height: 100dvh;
     display: flex;
     flex-direction: column;
-    gap: 1em;
+    padding-block-start: min(4em, 6dvh);
+    gap: calc(1em + min(7em, 6dvh));
     overflow-y: auto;
     scrollbar-width: thin;
   }
@@ -297,7 +299,6 @@
     width: 115px;
     height: auto;
     margin-inline: auto;
-    margin-block: 4em min(7em, 8dvh);
   }
 
   .main-nav-legal {
@@ -306,7 +307,6 @@
     align-items: flex-start;
     width: 100%;
     align-self: center;
-    margin-block: auto 4em;
     gap: 0;
   }
 
