@@ -11,8 +11,6 @@
 }
 
 .add-task-header {
-  position: sticky;
-  top: 0;
   padding: 2em 1em 0.3em;
   background-color: var(--color-bg-main);
 }
@@ -266,10 +264,8 @@
 
 @media (width >= 64em) {
   .add-task-page #task-form {
-    grid-template-rows: auto auto;
-    align-content: start;
-    row-gap: 2px;
-    flex-shrink: 0;
+    flex: 1;
+    min-height: 0;
   }
 
   .add-task-page .form-column > .form-field + .form-field {
