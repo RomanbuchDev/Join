@@ -20,6 +20,7 @@
 
 .dialog-board-open {
   transform: translateX(0);
+  transform: none;
 }
 
 .dialog-board::backdrop {
