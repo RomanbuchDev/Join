@@ -44,7 +44,7 @@ body h2 {
   scrollbar-width: thin;
   scrollbar-color: var(--color-dark) var(--color-white);
   min-width: 0;
-  padding: 0 0.875em 0.875em;
+  padding: 0 1em 1em;
 }
 
 .main-container.details-open {
@@ -221,6 +221,12 @@ body h2 {
 @media (width <= 64em) {
   .hidden {
     display: none;
+  }
+}
+
+@media (width >= 48em) {
+  .main-container {
+    padding-inline: 3rem;
   }
 }
 

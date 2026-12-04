@@ -20,6 +20,7 @@
 
 .dialog-board-open {
   transform: translateX(0);
+  transform: none;
 }
 
 .dialog-board::backdrop {
@@ -35,7 +36,7 @@
 /* #region MARK: overlay 
 */
 .overlay-board {
-  padding: 1em 0;
+  padding-top: 1em;
   gap: 1.25em;
   width: 100%;
 }
@@ -75,6 +76,7 @@
   grid-area: overlay-footer;
   justify-content: flex-end;
   padding-inline: 1em;
+  padding-bottom: 1em;
   gap: 0.5em;
   min-height: 1.5em;
   height: fit-content;
@@ -206,7 +208,7 @@
   padding-inline: 1em;
 }
 
-.overlay-edit .form-content {
+.overlay-task-edit .form-content {
   padding: 0;
 }
 
@@ -228,7 +230,6 @@
 
 .priority-option label {
   font-size: 0.875rem;
-  min-width: 5.5em;
 }
 
 .subtask-input input {
@@ -237,17 +238,8 @@
 
 .overlay-add .form-actions {
   background-color: var(--color-white);
-  position: static;
   justify-content: center;
-  align-items: end;
-  padding-block: 1em 0;
   padding-inline: 1em;
-}
-
-.required-hint--mobile {
-  font-size: 1rem;
-  display: block;
-  padding-top: 1rem;
 }
 
 .form-action {
@@ -264,7 +256,8 @@
   }
 
   .overlay-board {
-    padding: 1.5em 0.5em;
+    padding-block: 1.5em 0.5em;
+    padding-inline: 0.5em;
   }
 
   .overlay-main {
@@ -290,7 +283,7 @@
   }
 
   .overlay-board {
-    padding: 2em 0.5em;
+    padding-block: 2em 1em;
     gap: 1.5em;
   }
 
@@ -305,7 +298,8 @@
 */
 @media (width >= 48em) {
   .overlay-board {
-    padding: 3em 1.5em;
+    padding-block: 3em 2em;
+    padding-inline: 1.5em;
   }
 
   .overlay-h2 {

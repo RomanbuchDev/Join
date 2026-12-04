@@ -10,7 +10,7 @@ body {
   position: relative;
   min-height: 0;
   overflow-y: auto;
-  padding: 3rem 1rem 7rem;
+  padding: var(--h1-offset-top) 1rem 1.25rem;
 }
 
 .main-legal p {
@@ -70,7 +70,7 @@ section {
   width: 2.5rem;
   position: absolute;
   right: 1rem;
-  top: 3rem;
+  top: var(--h1-offset-top);
 }
 
 /* #endregion */
@@ -96,11 +96,25 @@ section {
 
 /* #endregion */
 
+/* #region MARK: @ tablet
+*/
+@media (width >= 48em) {
+  .main-legal {
+    padding-inline: 3rem;
+  }
+
+  .signup-back-vector {
+    right: 3rem;
+  }
+}
+
+/* #endregion */
+
 /* #region MARK: @ laptop S
 */
 @media (width >= 64em) {
   .main-legal {
-    padding: 3rem 4rem 7rem;
+    padding-inline: 4rem;
   }
 
   .main-header {

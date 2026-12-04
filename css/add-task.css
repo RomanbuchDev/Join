@@ -7,51 +7,28 @@
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   min-height: 0;
-  overflow: hidden;
 }
 
 .add-task-header {
-  padding: 2em 1em 0.3em;
+  padding: var(--h1-offset-top) 1em 0.3em;
   background-color: var(--color-bg-main);
 }
 
 .form-content {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas:
-    "title"
-    "description"
-    "due-date"
-    "priority"
-    "assigned"
-    "category"
-    "subtasks";
   gap: 1.5rem;
   min-height: 0;
-  overflow: hidden auto;
-  padding-block-end: 1em;
+  overflow-y: auto;
   padding-inline: 1em;
 }
 
-.add-task-layout {
-  display: grid;
-  grid-template-rows:
-    auto
-    minmax(0, 1fr)
-    auto;
-  min-height: 0;
-  overflow: hidden;
-}
-
 .form-actions {
-  position: fixed;
-  bottom: 5rem;
-  inset-inline: 0;
   display: flex;
   justify-content: flex-end;
-  align-items: center;
+  align-items: end;
   gap: 1em;
-  padding: 0.75em 1em;
+  padding: 1em;
   background-color: var(--color-bg-main);
 }
 
@@ -176,7 +153,6 @@
 
 .priority-option {
   max-width: 300px;
-  gap: 0.25em;
 }
 
 .priority-option label {
@@ -184,14 +160,14 @@
   justify-content: center;
   align-items: center;
   gap: 0.25em;
-  padding: 0.75em;
+  padding: 0.75em 0.25em;
   border: 1px solid var(--color-gray);
   border-radius: 10px;
   background-color: var(--color-white);
   box-shadow: 0 2px 4px var(--color-black-10);
   cursor: pointer;
   width: 100%;
-  min-width: 6em;
+  min-width: 0;
 }
 
 .priority-option input {
@@ -225,7 +201,6 @@
   grid-area: subtasks;
 }
 
-/* Dünner schwarzer Rahmen beim Anklicken */
 #task-form .form-control:focus,
 #task-form .form-control:focus-visible,
 #task-form .subtask-input:focus-within,
@@ -240,7 +215,6 @@
   box-shadow: none;
 }
 
-/* Fehler erst nach einem fehlgeschlagenen Absendeversuch */
 #task-form .task-field-invalid:invalid {
   border: 1px solid var(--color-error);
   outline: none;
@@ -262,10 +236,28 @@
   }
 }
 
+/* #region MARK: @ tablet 
+*/
+@media (width >= 48em) {
+  .required-hint--mobile {
+    display: none;
+  }
+
+  .form-actions > .required-hint--desktop {
+    display: block;
+    margin-inline-end: auto;
+    margin-left: 0;
+  }
+}
+
+/* #endregion */
+
+/* #region MARK: @ laptop S
+*/
 @media (width >= 64em) {
   .add-task-page #task-form {
     flex: 1;
-    max-height: 40em;
+    max-height: 37em;
   }
 
   .add-task-page .form-column > .form-field + .form-field {
@@ -281,7 +273,7 @@
 
   .add-task-main {
     padding-inline: 4em;
-    padding-block-start: 5em;
+    padding-block-start: var(--h1-offset-top);
     padding-bottom: 4em;
     gap: 2em;
   }
@@ -291,10 +283,8 @@
   }
 
   .add-task-page .form-actions {
-    position: static;
     width: 100%;
     max-width: 64rem;
-    padding: 0 1em;
     box-sizing: border-box;
   }
 
@@ -304,6 +294,7 @@
     grid-template-areas: "left . right";
     column-gap: 2rem;
     align-items: start;
+    padding-inline: 0;
   }
 
   .form-content::before {
@@ -371,14 +362,6 @@
     resize: vertical;
     overflow: auto;
   }
-
-  .required-hint--mobile {
-    display: none;
-  }
-
-  .form-actions > .required-hint--desktop {
-    display: block;
-    margin-inline-end: auto;
-    margin-left: 0;
-  }
 }
+
+/* #endregion */

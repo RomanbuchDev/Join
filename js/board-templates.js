@@ -122,14 +122,12 @@ function templateCardAssigneeCounter(taskID, remaining, names) {
         onfocusin="positionSelectedContactsTooltip(this)"
         onclick="event.stopPropagation()">
       <button type="button" class="board-assignees-counter"
-              aria-label="Show all assigned people"
-              aria-describedby="${escapeHtml(tooltipID)}">
+        aria-label="Show all assigned people"
+        aria-describedby="${escapeHtml(tooltipID)}">
         +${remaining}
       </button>
       <span id="${escapeHtml(tooltipID)}"
-            class="selected-contacts-tooltip" role="tooltip">
-        ${escapeHtml(names.join("\n"))}
-      </span>
+        class="selected-contacts-tooltip" role="tooltip">${escapeHtml(names.join("\n"))}</span>
     </li>`;
 }
 
