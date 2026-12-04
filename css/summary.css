@@ -248,7 +248,7 @@ main {
       calc((100dvh - 17rem - var(--h1-offset-top)) / 3),
       10.5rem
     );
-    
+
     grid-area: summary-list;
     width: 100%;
     max-width: 560px;
