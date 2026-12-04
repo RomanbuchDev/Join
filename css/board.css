@@ -80,7 +80,7 @@ p {
 }
 
 .board-main-content {
-  padding-top: 3em;
+  padding-top: var(--h1-offset-top);
 }
 
 /* #endregion */
@@ -94,7 +94,7 @@ p {
     "search search";
   grid-template-columns: 1fr auto;
   padding-inline: 0.5em;
-  gap: 2.5em;
+  gap: 2em;
   align-items: center;
 }
 
@@ -238,7 +238,6 @@ h2 > span {
   .headline-section {
     grid-template-areas: "h1 search addtask";
     grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 2em;
   }
 
   .find-container {
@@ -315,6 +314,10 @@ h2 > span {
 @media (width >= 90em) {
   .board-main-content {
     padding-inline: 3em;
+  }
+
+  .tasks-list {
+    height: calc(100dvh - 20em);
   }
 }
 

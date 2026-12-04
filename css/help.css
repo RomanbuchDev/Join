@@ -41,7 +41,7 @@ body h3 {
 .main-container {
   background-color: var(--color-bg-main);
   overflow-y: auto;
-  padding-top: 3em;
+  padding-top: var(--h1-offset-top);
   padding-bottom: 1.25em;
   padding-inline: 1em;
 }
@@ -122,6 +122,12 @@ body h3 {
 /*  ==================================================================================================== 
     3. OTHER
     ==================================================================================================== */
+
+@media (width >= 48em) {
+  .main-container {
+    padding-inline: 3em;
+  }
+}
 
 @media (width >= 64em) {
   .main-container {

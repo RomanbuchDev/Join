@@ -53,4 +53,37 @@
 
   /* uses: board styling */
   --board-column-max-width: 25em;
+
+  /* uses: each page */
+  --h1-offset-top: 1rem;
 }
+
+/* #region MARK: @ mobile M 
+*/
+@media (width >= 24em) {
+  :root {
+    --h1-offset-top: 2rem;
+  }
+}
+
+/* #endregion */
+
+/* #region MARK: @ mobile L 
+*/
+@media (width >= 28em) {
+  :root {
+    --h1-offset-top: 3rem;
+  }
+}
+
+/* #endregion */
+
+/* #region MARK: @ laptop M
+*/
+@media (width >= 90em) {
+  :root {
+    --h1-offset-top: 5rem;
+  }
+}
+
+/* #endregion */
